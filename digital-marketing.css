@@ -1,0 +1,47 @@
+body {
+    margin: 0;
+    font-family: Inter, sans-serif;
+    background: #050505;
+    color: #fff;
+  }
+  
+  .hero {
+    padding: 90px;
+    background: radial-gradient(circle at right, #00ff99, #050505 60%);
+  }
+  
+  .hero h1 {
+    font-size: 60px;
+  }
+  
+  .hero p {
+    color: #9affd1;
+  }
+  
+  .stack {
+    padding: 80px;
+  }
+  
+  .panel {
+    padding: 30px;
+    margin-bottom: 20px;
+    background: #0f0f0f;
+    border-left: 4px solid #00ff99;
+    transform: translateX(-40px);
+    opacity: 0;
+    animation: slideIn 0.6s ease forwards;
+  }
+  
+  .panel:nth-child(2){animation-delay:.15s}
+  .panel:nth-child(3){animation-delay:.3s}
+  .panel:nth-child(4){animation-delay:.45s}
+  
+  .back {
+    margin: 40px 80px;
+    color: #aaa;
+    text-decoration: none;
+  }
+  
+  @keyframes slideIn {
+    to { transform: translateX(0); opacity: 1; }
+  }

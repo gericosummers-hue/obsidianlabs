@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Story | Obsidian Labs</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-image: url(Images/Body/web\ 2.jpg);
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+}
+
+/* ===== NAV ===== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: rgba(0,0,0,0.95);
+  position: relative;
+  z-index: 1000;
+}
+
+/* ===== HAMBURGER ===== */
+.menu-toggle {
+  width: 28px;
+  height: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: 0.4s ease;
+}
+
+/* Animate to X */
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  right: 60px;
+  width: 260px;
+
+  background: linear-gradient(135deg, #0f0f14, #14141d);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+
+  list-style: none;
+  padding: 20px 0;
+  margin: 0;
+
+  opacity: 0;
+  transform: translateY(15px);
+  pointer-events: none;
+
+  transition: 0.4s ease;
+}
+
+.mobile-menu li a {
+  display: block;
+  padding: 14px 28px;
+  color: #eaeaea;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.mobile-menu li a:hover {
+  background: rgba(198,162,90,0.08);
+  color: #c6a25a;
+}
+
+/* Show menu */
+.mobile-menu.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* HEADER */
+.header {
+  padding: 120px 20px 60px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 3.5rem;
+}
+
+.header span {
+  color: #c6a25a;
+}
+
+/* CONTENT */
+.section {
+  max-width: 900px;
+  margin: auto;
+  padding: 60px 20px;
+}
+
+.section p {
+  color: #ccc;
+  margin-bottom: 20px;
+}
+
+/* VISION / MISSION */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.box {
+  border: 1px solid #333;
+  padding: 30px;
+}
+
+.box h3 {
+  color: #c6a25a;
+  margin-bottom: 15px;
+}
+
+/* TEAM */
+.team {
+  text-align: center;
+}
+
+.profile {
+  margin-top: 40px;
+}
+
+.profile img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #c6a25a;
+}
+
+.profile h3 {
+  margin-top: 20px;
+}
+
+.profile p {
+  color: #aaa;
+}
+
+/* SOCIAL ICONS */
+.socials {
+  margin-top: 15px;
+}
+
+.socials a {
+  margin: 0 8px;
+  color: #c6a25a;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  border-top: 1px solid #222;
+}
+
+/* ANIMATION */
+.fade {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: 0.8s ease;
+}
+
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .header h1 {
+    font-size: 2.5rem;
+  }
+
+  nav {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">Obsidian Labs</div>
+  
+    <!-- Hamburger -->
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  
+    <!-- Mobile Menu -->
+    <ul class="mobile-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="our story.html">Our Story</a></li>
+      <li><a href="Our work.html">Our Work</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+<section class="header fade">
+  <h1>Our <span>Story</span></h1>
+</section>
+
+<section class="section fade">
+  <p>
+    Obsidian Labs has built a reputation for providing high-quality
+    services that are tailor-made to meet the clients’ needs and expectations.
+    Riding on the skills of its dynamic, young, and creative team, we develop
+    solutions that enable our clients and their products or services to be
+    recognised, appreciated, used, and sought after by their target markets.
+  </p>
+
+  <p>
+    Through our marketing and communication services, our clients are empowered
+    to conquer new markets, acquire new customers, and build lasting loyalty
+    with their existing audiences. At our core, we work closely with every
+    client to define their marketing and communication needs, and then craft
+    strategic solutions that grow and strengthen their brands.
+  </p>
+
+  <div class="grid">
+    <div class="box">
+      <h3>Our Vision</h3>
+      <p>
+        To give the client’s brand the power to attract, connect with the world,
+        and generate sustainable business growth.
+      </p>
+    </div>
+
+    <div class="box">
+      <h3>Our Mission</h3>
+      <p>
+        We exist to efficiently and creatively build client-centric ideas that
+        deliver measurable impact.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section team fade">
+  <h2>Meet the Team</h2>
+
+  <div class="profile">
+    <img src="Images/Staff/josh2.jpg" style="width: 150px; height: 150px;">
+    <h3>Muwanguzi Joshua</h3>
+    <p>Chief Executive Officer</p>
+
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/muwanguzi-joshua-1725a2332?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app">LinkedIn</a>
+      <a href="https://www.instagram.com/joshua.m.00?igsh=YjhwcGU1MHg0d2t5&utm_source=qr">Instagram</a>
+      <a href="https://x.com/joshuam683?s=21">X</a>
+      <a href="https://www.tiktok.com/@obsidianlabsug?_r=1&_t=ZS-93ZUE5GakZL">Tik Tok</a>
+    </div>
+  </div>
+</section>
+
+ <!-- Footer -->
+ <footer>
+  © 2026 Obsidian Labs — All Rights Reserved
+  <p style="color: #D4AF37;"> By The Hive </p>
+</footer>
+
+<script>
+/* Scroll reveal */
+const fades = document.querySelectorAll(".fade");
+
+const reveal = () => {
+  fades.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+    if (top < window.innerHeight - 100) {
+      el.classList.add("show");
+    }
+  });
+};
+
+window.addEventListener("scroll", reveal);
+reveal();
+</script>
+
+<script>
+  function toggleMenu() {
+    document.querySelector('.menu-toggle').classList.toggle('active');
+    document.querySelector('.mobile-menu').classList.toggle('show');
+  }
+  </script>
+  
+</body>
+</html>

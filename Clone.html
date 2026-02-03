@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Obsidian Labs – Portfolio </title>
+
+<style>
+/* ===== GLOBAL ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-image: url(Images/Body/IMG_7821\ \(1\).PNG);
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+/* ===== NAV ===== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: rgba(0,0,0,0.95);
+  position: relative;
+  z-index: 1000;
+}
+
+/* ===== HAMBURGER ===== */
+.menu-toggle {
+  width: 28px;
+  height: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition: 0.4s ease;
+}
+
+/* Animate to X */
+.menu-toggle.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ===== MOBILE MENU ===== */
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  right: 60px;
+  width: 260px;
+
+  background: linear-gradient(135deg, #0f0f14, #14141d);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+
+  list-style: none;
+  padding: 20px 0;
+  margin: 0;
+
+  opacity: 0;
+  transform: translateY(15px);
+  pointer-events: none;
+
+  transition: 0.4s ease;
+}
+
+.mobile-menu li a {
+  display: block;
+  padding: 14px 28px;
+  color: #eaeaea;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.mobile-menu li a:hover {
+  background: rgba(198,162,90,0.08);
+  color: #c6a25a;
+}
+
+/* Show menu */
+.mobile-menu.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* ===== HERO ===== */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.hero h1 {
+  font-size: 4rem;
+}
+
+.hero span {
+  color: #c6a25a;
+}
+
+.hero p {
+  margin-top: 20px;
+  max-width: 600px;
+  color: white;
+}
+
+/* ===== SERVICES ===== */
+.services {
+  padding: 100px 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.service {
+  position: relative;
+  padding: 45px 25px;
+  text-align: center;
+
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+
+  color: #eaeaea;
+  text-decoration: none;
+
+  background: linear-gradient(135deg, #0f0f14, #14141d);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 18px;
+
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* subtle light sweep */
+.service::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.06),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.service:hover {
+  transform: translateY(-8px);
+  border-color: #c6a25a;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+}
+
+.service:hover::after {
+  opacity: 1;
+}
+
+/* ===== CONTACT ===== */
+.contact {
+  padding: 100px 20px;
+  max-width: 500px;
+  margin: auto;
+}
+
+.contact h2 {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+input, textarea {
+  width: 100%;
+  background: #000;
+  border: 1px solid #444;
+  padding: 12px;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #c6a25a;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #c6a25a;
+  color: #000;
+}
+
+/* ===== ANIMATIONS ===== */
+.fade {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.8s ease;
+}
+
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* FOOTER */
+footer{
+  background:#050008;
+  text-align:center;
+  padding:60px 20px;
+  border-top:1px solid #222;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.8rem;
+  }
+
+  nav {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">Obsidian Labs</div>
+  
+    <!-- Hamburger -->
+    <div class="menu-toggle" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  
+    <!-- Mobile Menu -->
+    <ul class="mobile-menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="our story.html">Our Story</a></li>
+      <li><a href="Our work.html">Our Work</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+<section class="hero fade">
+  <h1>Creativity <span>Fueled</span> By Strategy</h1>
+  <p>
+    Strategic branding, digital marketing, and creative solutions
+    that position your business for long-term growth.
+  </p>
+</section>
+
+<section class="services fade">
+  <a href="brand-strategy.html" class="service">Brand Strategy</a>
+  <a href="digital-marketing.html" class="service">Digital Marketing</a>
+  <a href="visual-identity.html" class="service">Visual Identity</a>
+  <a href="content-creation.html" class="service">Content Creation</a>
+</section>
+
+
+ <!-- Footer -->
+ <footer>
+    © 2026 Obsidian Labs — All Rights Reserved
+    <p style="color: #D4AF37;"> By The Hive </p>
+  </footer>
+
+<script>
+/* ===== SCROLL ANIMATION ===== */
+const fades = document.querySelectorAll(".fade");
+
+const reveal = () => {
+  fades.forEach(el => {
+    const top = el.getBoundingClientRect().top;
+    if (top < window.innerHeight - 100) {
+      el.classList.add("show");
+    }
+  });
+};
+
+window.addEventListener("scroll", reveal);
+reveal();
+
+/* ===== CONTACT (DEMO MODE) ===== */
+document.getElementById("contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  alert("Message sent (portfolio demo).");
+});
+</script>
+
+<script>
+  function toggleMenu() {
+    document.querySelector('.menu-toggle').classList.toggle('active');
+    document.querySelector('.mobile-menu').classList.toggle('show');
+  }
+  </script>
+
+</body>
+</html>

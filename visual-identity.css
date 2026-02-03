@@ -1,0 +1,45 @@
+body {
+    margin: 0;
+    font-family: Inter, sans-serif;
+    background-image: url(Images/Body/strategy\ 2.jpg);
+    color: #111;
+  }
+  
+  .hero {
+    padding: 100px;
+    background: linear-gradient(120deg, #ffffff, #eaeaea);
+  }
+  
+  .hero h1 {
+    font-size: 64px;
+  }
+  
+  .hero p {
+    max-width: 480px;
+    color: #444;
+  }
+  
+  .gallery {
+    padding: 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 25px;
+  }
+  
+  .tile {
+    background-color: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0,0,0,.08);
+    transition: transform .4s ease;
+  }
+  
+  .tile:hover {
+    transform: scale(1.05);
+  }
+  
+  .back {
+    margin: 40px 80px;
+    text-decoration: none;
+    color: #666;
+  }

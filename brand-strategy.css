@@ -1,0 +1,57 @@
+body {
+    margin: 0;
+    font-family: Inter, sans-serif;
+    background: #0b0b0f;
+    color: #fff;
+  }
+  
+  .hero {
+    padding: 100px;
+    background: linear-gradient(135deg, #0b0b0f, #14142a);
+    animation: fadeIn 1s ease;
+  }
+  
+  .hero h1 {
+    font-size: 64px;
+    letter-spacing: -1px;
+  }
+  
+  .hero p {
+    max-width: 520px;
+    color: #b5b5c5;
+  }
+  
+  .grid {
+    padding: 80px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+  }
+  
+  .card {
+    padding: 40px;
+    border-radius: 18px;
+    background: #121226;
+    transform: translateY(30px);
+    opacity: 0;
+    animation: rise 0.8s ease forwards;
+  }
+  
+  .card:nth-child(2){animation-delay:.2s}
+  .card:nth-child(3){animation-delay:.4s}
+  .card:nth-child(4){animation-delay:.6s}
+  
+  .back {
+    margin: 40px 80px;
+    display: inline-block;
+    color: #777;
+    text-decoration: none;
+  }
+  
+  @keyframes rise {
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0 }
+    to { opacity: 1 }
+  }

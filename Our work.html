@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Our Work | Obsidian Labs</title>
+
+<style>
+/* ===== RESET ===== */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  background:
+    radial-gradient(circle at top, #111118, #050507 70%);
+  color: #eaeaea;
+  overflow-x: hidden;
+}
+
+/* ===== HERO ===== */
+.hero {
+  padding: 120px 60px 80px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 56px;
+  letter-spacing: -1px;
+}
+
+.hero p {
+  max-width: 720px;
+  margin: 18px auto 0;
+  color: #bdbdbd;
+  font-size: 18px;
+}
+
+/* ===== GRID ===== */
+.work-grid {
+  padding: 80px 60px 120px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 36px;
+}
+
+/* ===== GLASS CARD ===== */
+.work-card {
+  position: relative;
+  padding: 36px;
+  border-radius: 22px;
+
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.08),
+    rgba(255,255,255,0.02)
+  );
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.12),
+    0 30px 70px rgba(0,0,0,0.7);
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease,
+    border-color 0.4s ease;
+
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+/* reveal */
+.work-card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* liquid highlight */
+.work-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    radial-gradient(
+      600px circle at var(--x, 50%) var(--y, 50%),
+      rgba(198,162,90,0.25),
+      transparent 40%
+    );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.work-card:hover::before {
+  opacity: 1;
+}
+
+.work-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(198,162,90,0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.15),
+    0 45px 100px rgba(0,0,0,0.85);
+}
+
+/* ===== CONTENT ===== */
+.work-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: #c6a25a;
+  margin-bottom: 10px;
+}
+
+.work-desc {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #d2d2d2;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+  <h1>Our Work</h1>
+  <p>
+    We partner with ambitious brands across food, hospitality,
+    education, lifestyle and automotive — blending strategy,
+    creativity and execution.
+  </p>
+</section>
+
+<section class="work-grid">
+
+  <div class="work-card">
+    <div class="work-title">Chicken Tonight</div>
+    <div class="work-desc">
+      A fast-food favorite in Kampala known for bold flavors and
+      round-the-clock service. We supported brand visibility
+      and engagement.
+    </div>
+  </div>
+
+  <div class="work-card">
+    <div class="work-title">Pizza Planet</div>
+    <div class="work-desc">
+      A vibrant pizza destination delivering consistent quality
+      and memorable customer experiences.
+    </div>
+  </div>
+
+  <div class="work-card">
+    <div class="work-title">K Hotels</div>
+    <div class="work-desc">
+      A boutique hospitality brand in Entebbe offering refined
+      accommodation, dining and corporate facilities.
+    </div>
+  </div>
+
+  <div class="work-card">
+    <div class="work-title">Kissyfur International School</div>
+    <div class="work-desc">
+      An early childhood education institution focused on nurturing
+      growth, creativity and foundational learning.
+    </div>
+  </div>
+
+  <div class="work-card">
+    <div class="work-title">Nota Cafe</div>
+    <div class="work-desc">
+      A cozy café experience built around quality coffee,
+      relaxed ambiance and creative community.
+    </div>
+  </div>
+
+  <div class="work-card">
+    <div class="work-title">Motherland Autos</div>
+    <div class="work-desc">
+      A trusted automotive parts and accessories brand growing
+      its market presence through digital strategy.
+    </div>
+  </div>
+
+</section>
+
+<script>
+/* ===== SCROLL REVEAL (STABLE) ===== */
+const cards = document.querySelectorAll('.work-card');
+
+const observer = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+      }
+    });
+  },
+  { threshold: 0.15 }
+);
+
+cards.forEach(card => observer.observe(card));
+
+/* ===== LIQUID CURSOR GLOW ===== */
+cards.forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--x', ${e.clientX - rect.left}px);
+    card.style.setProperty('--y', ${e.clientY - rect.top}px);
+  });
+});
+</script>
+
+</body>
+</html>
